@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Teach</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-transform: capitalize; /* Make labels and placeholders start with uppercase */
+        }
+
+        .form-container h1 {
+            margin-bottom: 20px;
+            color: #333;
+            text-transform: uppercase; /* Make headings uppercase */
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-size: 16px; /* Increase font size for labels */
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: calc(100% - 22px); /* Adjust width to accommodate pseudo-element */
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-top: 5px;
+        }
+
+        .form-group input[type="datetime-local"] {
+            width: calc(50% - 11px); /* Adjust width for date inputs */
+        }
+
+        .form-group button {
+            background-color: #4caf50;
+            color: #fff;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .form-group button:hover {
+            background-color: #45a049;
+        }
+
+        .form-group span {
+            color: red;
+            font-size: 12px;
+            display: block;
+            margin-top: 5px;
+        }
+
+    </style>
+</head>
+<body>
+<header th:insert="header.html"></header>
+
+<div class="form-container">
+    <h1>Teach me</h1>
+
+    <form action="#" th:action="@{/chat/teach}" th:object="${chat}" method="post">
+
+        <div class="form-group">
+            <label for="category">Category:</label>
+            <select id="category" th:field="*{category}" required>
+                <option th:each="category : ${allCategories}" th:value="${category.id}"
+                        th:text="${category.name}"></option>
+            </select>
+            <span th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="questionKeyWords">Question keywords:</label>
+            <input type="text" id="questionKeyWords" th:field="*{questionKeyWords}" required>
+            <span th:if="${#fields.hasErrors('questionKeyWords')}" th:errors="*{questionKeyWords}"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="response">Response:</label>
+            <textarea id="response" th:field="*{response}" required></textarea>
+            <span th:if="${#fields.hasErrors('response')}" th:errors="*{response}"></span>
+        </div>
+
+        <div class="form-group">
+            <button type="submit">Teach</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
